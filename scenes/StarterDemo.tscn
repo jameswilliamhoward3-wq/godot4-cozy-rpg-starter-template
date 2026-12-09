@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/PBTopDownPlayer.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/PBHotbarInventory.gd" id="2_inv"]
+[ext_resource type="Script" path="res://scripts/PBDialogueBox.gd" id="3_dlg"]
+[ext_resource type="Script" path="res://scripts/PBFarmPlot.gd" id="4_farm"]
+[ext_resource type="Script" path="res://scripts/PBInteractableNPC.gd" id="5_npc"]
+[ext_resource type="Script" path="res://scripts/PBZonePortal.gd" id="6_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_player"]
+size = Vector2(12, 10)
+
+[node name="StarterDemo" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(160, 96)
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectShape_player")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("2_inv")
+
+[node name="BakerNPC" type="Node2D" parent="."]
+position = Vector2(160, 72)
+script = ExtResource("5_npc")
+speaker_name = "Village Baker"
+
+[node name="WheatPlot1" type="Node2D" parent="."]
+position = Vector2(128, 96)
+script = ExtResource("4_farm")
+crop_item_id = "wheat_sheaf"
+
+[node name="WheatPlot2" type="Node2D" parent="."]
+position = Vector2(144, 96)
+script = ExtResource("4_farm")
+crop_item_id = "carrot"
+
+[node name="TavernDoorPortal" type="Area2D" parent="."]
+position = Vector2(208, 72)
+script = ExtResource("6_portal")
+target_scene = "res://scenes/InteriorDemo.tscn"
+spawn_tag = "from_harbor"
+
+[node name="DoorShape" type="CollisionShape2D" parent="TavernDoorPortal"]
+shape = SubResource("RectShape_player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="Control" parent="HUD" groups=["pb_dialogue_box"]]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+script = ExtResource("3_dlg")
+
+[node name="Panel" type="Panel" parent="HUD/DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PortraitRect" type="TextureRect" parent="HUD/DialogueBox/Panel"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 38.0
+offset_bottom = 38.0
+
+[node name="SpeakerLabel" type="Label" parent="HUD/DialogueBox/Panel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 4.0
+offset_right = 240.0
+offset_bottom = 20.0
+
+[node name="BodyLabel" type="RichTextLabel" parent="HUD/DialogueBox/Panel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 50.0

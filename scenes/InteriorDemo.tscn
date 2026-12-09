@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/PBTopDownPlayer.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/PBHotbarInventory.gd" id="2_inv"]
+[ext_resource type="Script" path="res://scripts/PBInteractableNPC.gd" id="3_npc"]
+[ext_resource type="Script" path="res://scripts/PBZonePortal.gd" id="4_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_int"]
+size = Vector2(12, 10)
+
+[node name="InteriorDemo" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(160, 128)
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectShape_int")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("2_inv")
+
+[node name="TavernkeeperNPC" type="Node2D" parent="."]
+position = Vector2(160, 88)
+script = ExtResource("3_npc")
+speaker_name = "Harbor Tavernkeeper"
+
+[node name="ExitToHarborPortal" type="Area2D" parent="."]
+position = Vector2(160, 152)
+script = ExtResource("4_portal")
+target_scene = "res://scenes/StarterDemo.tscn"
+spawn_tag = "from_tavern"
+
+[node name="ExitShape" type="CollisionShape2D" parent="ExitToHarborPortal"]
+shape = SubResource("RectShape_int")
