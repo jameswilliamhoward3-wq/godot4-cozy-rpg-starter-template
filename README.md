@@ -2,6 +2,10 @@
 
 A lightweight, zero-dependency **MIT-licensed Godot 4 starter template** for 16×16 cozy RPGs, farming sims, and coastal town games. Open `project.godot` in Godot 4.3+ and start building immediately without boilerplate.
 
+![Pixel Borough 16x16 Connected Coastal Town, Tavern Interior, and Farmland Demo](docs/pixel_borough_demo_preview.gif)
+
+*Live browser demo showing connected town exteriors, tavern interior transitions, animated townsfolk, and farming built on the same 16×16 structure: [Play in your browser](https://jameswilliamhoward3-wq.github.io/pixel-borough-showcase/demo/).*
+
 ## What's Included (100% MIT GDScript & Scenes)
 
 - **Pixel-Perfect `320×180` Integer Scaling (`project.godot`):** Pre-configured nearest-neighbor texture filtering (`default_texture_filter=0`), integer viewport scaling, and 2D transform/vertex pixel snapping.
@@ -19,7 +23,7 @@ This repository ships code and scene structure only (MIT license) so you can dro
 - **Free 16×16 Starter Tileset:** [Pixel Borough: Corner Lot Starter (Free)](https://pixel-borough.itch.io/corner-lot-starter) — 144 original 16×16 tiles + Tiled maps to test scale and Y-sorting.
 - **Live Browser Ecosystem Demo:** [Play the Pixel Borough HTML5 Demo](https://jameswilliamhoward3-wq.github.io/pixel-borough-showcase/demo/) — explore connected town, tavern interior, and farm zones right in your browser.
 - **Godot 4 TileMapLayer & Y-Sort Guide:** [Read the Free Godot 4 Setup Guide](https://jameswilliamhoward3-wq.github.io/pixel-borough-showcase/guides/godot-4-16x16-tilemaplayer-ysort-guide.html)
-- **Full Matching 16×16 Coastal Art & 9-Slice UI Ecosystem:** [Browse Pixel Borough on itch.io](https://pixel-borough.itch.io/)
+- **Full Matching 16×16 Coastal Art & 9-Slice UI Ecosystem:** [Browse Pixel Borough on itch.io](https://pixel-borough.itch.io/) *(itch.io Winter Sale 2026 — Dec 17, 18:00 UTC to Jan 5, 18:00 UTC: [30% off individual packs or all 6 paid packs for $22.49](https://itch.io/s/232388/pixel-borough-winter-sale-2026-30-off-2249-bundle))*
 
 ## Quick Start
 
